@@ -1,0 +1,89 @@
+import { Library, Plus } from "lucide-react";
+import { ChecklistsWrapper } from "./components/ChecklistsWrapper";
+import { Container } from "./components/Container";
+import { FabButton } from "./components/FabButton";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { Heading } from "./components/Heading";
+import { SubHeading } from "./components/SubHeading";
+import { ToDoItem } from "./components/ToDoItem";
+import { ToDoList } from "./components/ToDoList";
+import { Dialog } from "./components/Dialog";
+
+const todos = [
+  {
+    id: 1,
+    description: "JSX e componentes",
+    completed: false,
+    createdAt: "2022-10-31",
+  },
+  {
+    id: 2,
+    description: "Props, state e hooks",
+    completed: false,
+    createdAt: "2022-10-31",
+  },
+  {
+    id: 3,
+    description: "Ciclo de vida dos componentes",
+    completed: false,
+    createdAt: "2022-10-31",
+  },
+  {
+    id: 4,
+    description: "Testes unitários com Jest",
+    completed: false,
+    createdAt: "2022-10-31",
+  },
+];
+const completed = [
+  {
+    id: 5,
+    description: "Controle de inputs e formulários controlados",
+    completed: true,
+    createdAt: "2022-10-31",
+  },
+  {
+    id: 6,
+    description: "Rotas dinâmicas",
+    completed: true,
+    createdAt: "2022-10-31",
+  },
+];
+
+function App() {
+  return (
+    <main>
+      <Container>
+        <Header>
+          <Heading>
+            <Library /> Lista de Leitura
+          </Heading>
+        </Header>
+        <Dialog />
+        <ChecklistsWrapper>
+          <SubHeading>Quero ler</SubHeading>
+          <ToDoList>
+            {todos.map(function (t) {
+              return <ToDoItem key={t.id} item={t} />;
+            })}
+          </ToDoList>
+          <SubHeading>Lendo</SubHeading>
+          <SubHeading>Concluído</SubHeading>
+          <ToDoList>
+            {completed.map(function (t) {
+              return <ToDoItem key={t.id} item={t} />;
+            })}
+          </ToDoList>
+          <Footer>
+            <FabButton>
+              <Plus />
+            </FabButton>
+          </Footer>
+        </ChecklistsWrapper>
+      </Container>
+    </main>
+  );
+}
+
+export default App;
